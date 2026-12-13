@@ -84,5 +84,7 @@ resetButton.addEventListener('click', () => {
   player.reset()
   update()
 })
-reducedMotion.addEventListener('change', player.stop)
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) player.stop()
+})
 update()
