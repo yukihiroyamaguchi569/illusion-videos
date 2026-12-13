@@ -6,7 +6,7 @@ export type Player = {
 }
 
 type PlayerOptions = {
-  // `elapsed` is real time since the last frame, for fades that also run while stopped
+  // `elapsed` is the time since the last frame (MAX_ELAPSED at most), for fades that also run while stopped
   onFrame: (seconds: number, elapsed: number) => void
   onPlayingChange: (playing: boolean) => void
 }
