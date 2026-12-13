@@ -24,8 +24,9 @@ export type Figure = {
   squareHeight: number
 }
 
-// The scale applies to stripes, squares and speed alike, so the conditions of the illusion do not change.
-// Vertical: 40px per stripe pair, and the squares stay left of x = 950 until the stage fades out.
+// The scale applies to stripe width, square length and speed alike, so the conditions of the illusion do
+// not change. Only the heights are chosen for each screen.
+// Vertical: 40px per stripe pair, and the squares stay left of x = 950 until the fade-out starts.
 export const FIGURES: Record<Orientation, Figure> = {
   landscape: { left: 64, top: 240, scale: 1, height: 344, rowOffset: 84, squareHeight: 48 },
   vertical: { left: 60, top: 620, scale: 5 / 6, height: 840, rowOffset: 170, squareHeight: 84 },
