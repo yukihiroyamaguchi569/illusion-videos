@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>歩く四角 — optical illusion No.02</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>歩く四角</h1>
+        <p class="english">The Walking Squares — optical illusion No.02</p>
+      </header>
+      <video
+        src="/videos/walking-squares.mp4"
+        width="1280"
+        height="720"
+        controls
+        playsinline
+        preload="metadata"
+      ></video>
+
+      <section>
+        <h2>自分の目で確かめる</h2>
+        <p class="note">真ん中の点を見つめたまま、しまを消したり戻したりしてください。</p>
+        <div class="try">
+          <canvas id="figure" role="img" aria-label="しま模様の上を、明るい四角と暗い四角が並んで右へ進む図"></canvas>
+          <div class="controls">
+            <button id="play" type="button">再生</button>
+            <button id="stripes" type="button">しまを消す</button>
+            <button id="link" type="button">2つを線でつなぐ</button>
+            <button id="speed" type="button">速さを変える（ふつう）</button>
+            <button id="reset" type="button">最初に戻す</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>なぜ違って見えるのか</h2>
+        <ul class="reasons">
+          <li>
+            <h3>端がしまにまぎれる</h3>
+            <p>明るい四角の端が明るいしまに重なると、境目の明るさの差がほとんどなくなり、動きが遅く見えます。</p>
+          </li>
+          <li>
+            <h3>2つは逆の順番になる</h3>
+            <p>
+              暗い四角は、暗いしまの上でまぎれます。片方が遅く見える間、もう片方は速く見えるので、足のように交互に進みます。
+            </p>
+          </li>
+          <li>
+            <h3>しまが消えると、そろう</h3>
+            <p>無地の上では、境目の明るさの差がいつも同じです。どちらの四角も、最初から同じ速さで進んでいました。</p>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer>OPTICAL ILLUSION — No.02</footer>
+    <script type="module" src="/src/walking-squares/main.ts"></script>
+  </body>
+</html>

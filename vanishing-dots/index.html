@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>消える点 — optical illusion No.04</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>消える点</h1>
+        <p class="english">The Vanishing Dots — optical illusion No.04</p>
+      </header>
+      <video src="/videos/vanishing-dots.mp4" width="1280" height="720" controls playsinline preload="metadata"></video>
+
+      <section>
+        <h2>自分の目で確かめる</h2>
+        <p class="note">画面に少し近づき、真ん中の点を見つめてください。見え方には個人差があります。</p>
+        <div class="try">
+          <canvas id="figure" role="img" aria-label="中央の小さな点を、淡くぼけた12個の点が囲む図"></canvas>
+          <div class="controls">
+            <button id="stare" type="button">見つめはじめる</button>
+            <button id="outline" type="button">点に輪郭を付ける</button>
+            <button id="blur" type="button">ぼかしを変える（つよい）</button>
+            <button id="reset" type="button">最初に戻す</button>
+            <p id="result" class="note" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>なぜ消えて見えるのか</h2>
+        <ul class="reasons">
+          <li>
+            <h3>変わらないものに慣れる</h3>
+            <p>目と脳は、変化によく反応します。同じ場所に同じ光が当たり続けると、反応がだんだん弱くなります。</p>
+          </li>
+          <li>
+            <h3>端のほうは、ぼんやり見ている</h3>
+            <p>
+              視野の端では、細かい違いを見分けにくくなります。ふちのぼけた淡い点は、まわりの色にまぎれやすくなります。
+            </p>
+          </li>
+          <li>
+            <h3>目を動かすと、戻る</h3>
+            <p>
+              目を動かすと、点の像が目の中の別の場所に移ります。新しい変化が生まれるので、また見えるようになります。
+            </p>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer>OPTICAL ILLUSION — No.04</footer>
+    <script type="module" src="/src/vanishing-dots/main.ts"></script>
+  </body>
+</html>
