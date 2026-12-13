@@ -19,6 +19,18 @@ npm run render -- <名前> vertical   # 縦長 1080x1920 → public/videos/<名�
 
 `src/<名前>/scene.ts` が export する `film` を、1 コマずつ画像にして MP4 にします。秒はコマ番号から決めるので、何度書き出しても同じ動きになります。
 
+## BGM
+
+曲は `src/bgm/` にある楽譜から、プログラムで音を計算して作ります（録音や既存の曲は使っていません）。
+
+```bash
+npm run bgm -- <名前>            # public/videos/<名前>.mp4 に曲を付ける
+npm run bgm -- <名前> vertical   # public/videos/<名前>-vertical.mp4 に曲を付ける
+```
+
+- `npm run render` は、いつでも音なしの動画を作り直します。`public/videos/` の動画は音なしに戻るので、書き出しのあとに必ず `npm run bgm` を実行します。
+- 映像はそのままコピーします。曲がすでに付いていれば、新しい曲に置き換わります。
+
 ## 検証
 
 ```bash
