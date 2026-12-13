@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>まっすぐな球 — optical illusion No.03</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>まっすぐな球</h1>
+        <p class="english">The Straight Spheres — optical illusion No.03</p>
+      </header>
+      <video src="/videos/straight-balls.mp4" width="1280" height="720" controls playsinline preload="metadata"></video>
+
+      <section>
+        <h2>自分の目で確かめる</h2>
+        <p class="note">再生してから、球を1つだけ残したり、通り道を出したりしてください。</p>
+        <div class="try">
+          <canvas id="figure" role="img" aria-label="大きな円の中で、球がそれぞれの直線の上を往復する図"></canvas>
+          <div class="controls">
+            <button id="play" type="button">再生</button>
+            <button id="solo" type="button">1つだけ残す</button>
+            <button id="paths" type="button">通り道を出す</button>
+            <button id="count" type="button">球の数を変える（8個）</button>
+            <button id="reset" type="button">最初に戻す</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>なぜ違って見えるのか</h2>
+        <ul class="reasons">
+          <li>
+            <h3>1つずつは、直線の往復</h3>
+            <p>どの球も、円の中心を通る1本の直線を行き来しているだけです。向きは球ごとに少しずつ違います。</p>
+          </li>
+          <li>
+            <h3>少しずつ、ずれている</h3>
+            <p>となりの球とは、動き出しの時間も少しずつ違います。そのため球の並びは、いつも1つの小さな輪になります。</p>
+          </li>
+          <li>
+            <h3>目は、まとまりを追う</h3>
+            <p>球が輪に並ぶと、1つずつの往復よりも、輪ぜんたいの動きが目に入ります。それで、輪が転がって見えます。</p>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer>OPTICAL ILLUSION — No.03</footer>
+    <script type="module" src="/src/straight-balls/main.ts"></script>
+  </body>
+</html>
