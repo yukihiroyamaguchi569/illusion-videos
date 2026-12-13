@@ -1,3 +1,4 @@
+// Seconds. `fade` must be longer than 0: nothing in these videos appears at once.
 export type Span = { from: number; to: number; fade: number }
 
 // 0 to 1 with a soft start and end
