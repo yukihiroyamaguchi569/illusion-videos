@@ -1,0 +1,69 @@
+/* Break the title only at its <wbr> */
+h1 {
+  word-break: keep-all;
+}
+
+.lead {
+  margin-top: 20px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards a {
+  display: block;
+  height: 100%;
+  padding-bottom: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cards a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.cards img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cards :is(.number, h2, p) {
+  margin-inline: 22px;
+}
+
+.cards .number {
+  display: block;
+  margin-top: 20px;
+  color: var(--subtext);
+  font:
+    400 11px/1.8 'Inter',
+    sans-serif;
+  letter-spacing: 0.16em;
+}
+
+.cards .note {
+  margin-top: 12px;
+}
+
+@media (hover: hover) {
+  .cards a:hover {
+    border-color: var(--accent);
+  }
+}
+
+@media (max-width: 860px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
