@@ -80,6 +80,7 @@ resetButton.addEventListener('click', () => {
   hidden = false
   linked = false
   speed = initialSpeed()
+  // The switches still fade back, so that the brightness never changes at once
   player.reset()
   update()
 })
