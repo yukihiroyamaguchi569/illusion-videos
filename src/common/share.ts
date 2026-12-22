@@ -5,12 +5,14 @@ export function xPostUrl({ title, url }: ShareTarget): string {
 }
 
 // What the share button does next. An open panel always closes first, so that it can never get stuck open.
-export function shareStep(panelOpen: boolean, canShare: boolean): 'close' | 'open' | 'share' {
+// Once the share sheet has ended without sharing, the panel is used instead: browsers report a missing share
+// target with the same error as a viewer closing the sheet, so a second try could fail the same way.
+export function shareStep(panelOpen: boolean, sheetUsable: boolean): 'close' | 'open' | 'share' {
   if (panelOpen) return 'close'
-  return canShare ? 'share' : 'open'
+  return sheetUsable ? 'share' : 'open'
 }
 
-// Closing the share sheet is the viewer's choice, not a failure
+// The share sheet was closed, or had nowhere to share to. Either way it is not shown as a failure.
 export function isCancel(error: unknown): boolean {
   return error instanceof DOMException && error.name === 'AbortError'
 }
@@ -45,6 +47,7 @@ export function addShareButton(after: Element): void {
   const panel = part(root, '.share-panel', HTMLElement)
   const status = part(root, '[role="status"]', HTMLElement)
   const target = { title: document.title, url: location.href }
+  let sheetEnded = false
   part(root, '.post-x', HTMLAnchorElement).href = xPostUrl(target)
 
   const setOpen = (open: boolean) => {
@@ -54,7 +57,7 @@ export function addShareButton(after: Element): void {
   }
 
   button.addEventListener('click', async () => {
-    const step = shareStep(button.getAttribute('aria-expanded') === 'true', Boolean(navigator.share))
+    const step = shareStep(button.getAttribute('aria-expanded') === 'true', Boolean(navigator.share) && !sheetEnded)
     if (step !== 'share') {
       setOpen(step === 'open')
       return
@@ -62,6 +65,7 @@ export function addShareButton(after: Element): void {
     try {
       await navigator.share(target)
     } catch (error) {
+      sheetEnded = true
       if (!isCancel(error)) setOpen(true)
     }
   })

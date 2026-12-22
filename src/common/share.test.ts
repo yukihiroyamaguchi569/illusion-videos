@@ -17,7 +17,7 @@ test('only closing the share sheet counts as a cancel', () => {
   expect(isCancel(undefined)).toBe(false)
 })
 
-test('an open panel closes on the next press, even where the share sheet exists', () => {
+test('an open panel closes on the next press; without a usable share sheet the panel opens', () => {
   expect(shareStep(true, true)).toBe('close')
   expect(shareStep(true, false)).toBe('close')
   expect(shareStep(false, true)).toBe('share')
