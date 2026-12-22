@@ -3,7 +3,12 @@ import { film as straightBallsFilm } from '../straight-balls/scene'
 import { film as vanishingDotsFilm, STARE } from '../vanishing-dots/scene'
 import { SPEED, squarePositions, STRIPE_PERIOD } from '../walking-squares/motion'
 import { film as walkingSquaresFilm, MOTION_START } from '../walking-squares/scene'
+import { piece as climbingStripes } from './climbing-stripes'
+import { piece as frozenColors } from './frozen-colors'
+import { piece as slantingBall } from './slanting-ball'
 import { piece as straightBalls } from './straight-balls'
+import { piece as stretchingLine } from './stretching-line'
+import { piece as swellingCircle } from './swelling-circle'
 import { render, SAMPLE_RATE, type Stereo, toPcm } from './synth'
 import { piece as vanishingDots } from './vanishing-dots'
 import { piece as walkingSquares } from './walking-squares'
@@ -21,6 +26,12 @@ test.each([
   { name: 'walking-squares', stereo: render(walkingSquares), film: walkingSquaresFilm },
   { name: 'straight-balls', stereo: render(straightBalls), film: straightBallsFilm },
   { name: 'vanishing-dots', stereo: vanishingDotsSound, film: vanishingDotsFilm },
+  // The lengths of these films, until their scenes are in this branch
+  { name: 'frozen-colors', stereo: render(frozenColors), film: { duration: 32 } },
+  { name: 'slanting-ball', stereo: render(slantingBall), film: { duration: 32 } },
+  { name: 'swelling-circle', stereo: render(swellingCircle), film: { duration: 30 } },
+  { name: 'stretching-line', stereo: render(stretchingLine), film: { duration: 38 } },
+  { name: 'climbing-stripes', stereo: render(climbingStripes), film: { duration: 32 } },
 ])('$name: the music is as long as the film, does not clip, and starts and ends in silence', ({ stereo, film }) => {
   // As loud as the finished videos: an average of -20 dB
   const samples = toPcm(stereo, 0.1 / level(stereo, 0, film.duration))

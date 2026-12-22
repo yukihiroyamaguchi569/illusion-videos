@@ -3,7 +3,12 @@
 // The picture is copied as it is. Music that is already in the video is replaced.
 import { spawnSync } from 'node:child_process'
 import { mkdirSync, renameSync, writeFileSync } from 'node:fs'
+import { piece as climbingStripes } from '../src/bgm/climbing-stripes.ts'
+import { piece as frozenColors } from '../src/bgm/frozen-colors.ts'
+import { piece as slantingBall } from '../src/bgm/slanting-ball.ts'
 import { piece as straightBalls } from '../src/bgm/straight-balls.ts'
+import { piece as stretchingLine } from '../src/bgm/stretching-line.ts'
+import { piece as swellingCircle } from '../src/bgm/swelling-circle.ts'
 import { render, SAMPLE_RATE, toPcm } from '../src/bgm/synth.ts'
 import { piece as vanishingDots } from '../src/bgm/vanishing-dots.ts'
 import { piece as walkingSquares } from '../src/bgm/walking-squares.ts'
@@ -17,6 +22,11 @@ const PIECES = new Map([
   ['walking-squares', walkingSquares],
   ['straight-balls', straightBalls],
   ['vanishing-dots', vanishingDots],
+  ['frozen-colors', frozenColors],
+  ['slanting-ball', slantingBall],
+  ['swelling-circle', swellingCircle],
+  ['stretching-line', stretchingLine],
+  ['climbing-stripes', climbingStripes],
 ])
 
 function ffmpeg(args: string[]): string {
