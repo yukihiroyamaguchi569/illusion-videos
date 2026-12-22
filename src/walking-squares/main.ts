@@ -1,6 +1,7 @@
 import '../common/fonts'
 import '../common/page.css'
 import { findElement, reducedMotion } from '../common/dom'
+import { addLikeButton } from '../common/like'
 import { addShareButton } from '../common/share'
 import { createPlayer } from '../common/player'
 import { LAYOUTS } from '../common/theme'
@@ -90,3 +91,4 @@ reducedMotion.addEventListener('change', () => {
 })
 update()
 addShareButton(findElement('main > video', HTMLVideoElement))
+void addLikeButton('walking-squares')

@@ -1,6 +1,7 @@
 import '../common/fonts'
 import '../common/page.css'
 import { findElement, reducedMotion } from '../common/dom'
+import { addLikeButton } from '../common/like'
 import { addShareButton } from '../common/share'
 import { createPlayer } from '../common/player'
 import { ease } from '../common/timeline'
@@ -72,3 +73,4 @@ reducedMotion.addEventListener('change', applyMotionPreference)
 applyMotionPreference()
 change(INITIAL)
 addShareButton(findElement('main > video', HTMLVideoElement))
+void addLikeButton('slanting-ball')
