@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>のぼる床屋の柱 — optical illusion No.09</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>のぼる床屋の柱</h1>
+        <p class="english">The Climbing Stripes — optical illusion No.09</p>
+      </header>
+      <video
+        src="/videos/climbing-stripes.mp4"
+        width="1280"
+        height="720"
+        controls
+        playsinline
+        preload="metadata"
+      ></video>
+
+      <section>
+        <h2>自分の目で確かめる</h2>
+        <p class="note">再生してから、窓の形を変えたり、しまに印を付けたりしてください。</p>
+        <div class="try">
+          <canvas id="figure" role="img" aria-label="縦長か横長の窓の中を、ななめのしまが右へ動く図"></canvas>
+          <div class="controls">
+            <button id="play" type="button">再生</button>
+            <button id="window" type="button">窓を横長にする</button>
+            <button id="marks" type="button">しまに印を付ける</button>
+            <button id="reset" type="button">最初に戻す</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>なぜのぼって見えるのか</h2>
+        <ul class="reasons">
+          <li>
+            <h3>しまだけでは、決まらない</h3>
+            <p>このしまは、右へ動かしても、同じ速さで上へ動かしても、窓の中の見た目が同じです。</p>
+          </li>
+          <li>
+            <h3>しまの端が手がかりになる</h3>
+            <p>縦長の窓では、しまの端の多くが、ふちに沿って上へ動きます。目はそれに引かれると考えられています。</p>
+          </li>
+          <li>
+            <h3>窓が変わると、向きも変わる</h3>
+            <p>横長の窓では、端の多くが横へ動きます。しまに付けた印は、どちらの窓でも真横に動いています。</p>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <div class="credits">
+        <p>
+          参考: Hans Wallach (1935)
+          <a href="https://doi.org/10.1007/BF02409790" rel="noopener">Über visuell wahrgenommene Bewegungsrichtung</a>,
+          Psychologische Forschung 20, 325–380
+        </p>
+        <p>
+          英訳と解説: Sophie Wuerger, Robert Shapley, Nava Rubin (1996)
+          <a href="https://doi.org/10.1068/p251317" rel="noopener"
+            >“On the Visually Perceived Direction of Motion” by Hans Wallach: 60 Years Later</a
+          >, Perception 25, 1317–1367
+        </p>
+        <p>図と動画はこのサイトのために描いたものです。</p>
+      </div>
+      <p>OPTICAL ILLUSION — No.09 <a href="../fonts-license.txt">書体のライセンス</a></p>
+    </footer>
+    <script type="module" src="/src/climbing-stripes/main.ts"></script>
+  </body>
+</html>
