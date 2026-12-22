@@ -78,10 +78,16 @@ test('a deeper path is refused', async () => {
   expect(storage.data.size).toBe(0)
 })
 
-test.each(['PUT', 'PATCH', 'GET'])('%s on a work is not allowed and changes nothing', async (method) => {
-  expect((await send(method, '/likes/stretching-line')).status).toBe(405)
-  expect(storage.data.size).toBe(0)
-})
+test.each(['PUT', 'PATCH', 'GET', 'constructor', 'toString', 'hasOwnProperty'])(
+  '%s on a work is not allowed and leaves the stored count as it was',
+  async (method) => {
+    await storage.put('stretching-line', 7)
+
+    expect((await send(method, '/likes/stretching-line')).status).toBe(405)
+    expect(storage.data.get('stretching-line')).toBe(7)
+    expect((await send('GET', '/likes')).body.counts['stretching-line']).toBe(7)
+  },
+)
 
 test('rapid presses on one work are slowed down, then allowed again after the window', async () => {
   for (let index = 0; index < THROTTLE.changes; index += 1) {

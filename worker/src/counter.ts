@@ -21,6 +21,12 @@ export const THROTTLE = { changes: 10, windowMs: 10_000 }
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 
+// A Map, so that inherited names such as `constructor` are never taken for a method
+const STEPS = new Map([
+  ['POST', 1],
+  ['DELETE', -1],
+])
+
 const isWork = (name: string): name is (typeof WORKS)[number] => (WORKS as readonly string[]).includes(name)
 
 // One Durable Object keeps every count, so each change is read and written without interleaving.
@@ -42,7 +48,7 @@ export class LikeCounter {
       return request.method === 'GET' ? json({ counts: await this.counts() }) : json({ error: 'method' }, 405)
     }
     if (!isWork(name)) return json({ error: 'unknown work' }, 404)
-    const step = { POST: 1, DELETE: -1 }[request.method]
+    const step = STEPS.get(request.method)
     if (step === undefined) return json({ error: 'method' }, 405)
     if (this.throttled(name)) return json({ error: 'too many' }, 429)
     return json({ work: name, count: await this.change(name, step) })
