@@ -1,6 +1,6 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
+import { join } from 'node:path'
 import { afterAll, beforeAll, expect, test } from 'vitest'
 import { build } from 'vite'
 import { PIECES } from './card'
@@ -36,6 +36,6 @@ test.each(PAGES)('the built $html keeps its link preview and tab icon', ({ html,
   expect(existsSync(join(out, 'ogp', `${image}.png`))).toBe(true)
   // The icon link is relative after the build, so it works under the site's folder
   const icon = /<link rel="icon" type="image\/png" href="([^"]+)"/.exec(page)?.[1] ?? ''
-  expect(icon.startsWith('/')).toBe(false)
-  expect(existsSync(join(dirname(join(out, html)), icon))).toBe(true)
+  expect(new URL(icon, url).href).toBe(`${SITE}ogp/icon.png`)
+  expect(existsSync(join(out, 'ogp', 'icon.png'))).toBe(true)
 })
