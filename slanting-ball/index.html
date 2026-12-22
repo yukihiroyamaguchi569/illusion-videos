@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>ななめに落ちる玉 — optical illusion No.06</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>ななめに落ちる玉</h1>
+        <p class="english">The Slanting Ball — optical illusion No.06</p>
+      </header>
+      <video src="/videos/slanting-ball.mp4" width="1280" height="720" controls playsinline preload="metadata"></video>
+
+      <section>
+        <h2>自分の目で確かめる</h2>
+        <p class="note">画面に少し近づき、再生してから、左の点を見つめてください。見え方には個人差があります。</p>
+        <div class="try">
+          <canvas id="figure" role="img" aria-label="左に小さな点があり、右で、しま模様の玉が真下に落ちる図"></canvas>
+          <div class="controls">
+            <button id="play" type="button">再生</button>
+            <button id="flow" type="button">模様の流れを止める</button>
+            <button id="line" type="button">まっすぐな線を出す</button>
+            <button id="reset" type="button">最初に戻す</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>なぜななめに見えるのか</h2>
+        <ul class="reasons">
+          <li>
+            <h3>動きは、2つある</h3>
+            <p>玉は真下に落ち、中の模様は左へ流れています。玉の横の位置は、ずっと同じです。</p>
+          </li>
+          <li>
+            <h3>端のほうでは、混ざりやすい</h3>
+            <p>視野の端では、玉の動きと模様の動きを分けにくくなります。2つが混ざり、ななめの動きに見えます。</p>
+          </li>
+          <li>
+            <h3>玉を見ると、分けられる</h3>
+            <p>玉をまっすぐ見ると、落ちる動きと流れる模様を見分けやすくなり、ななめの見え方が弱まります。</p>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <div class="credits">
+        <p>
+          参考: Arthur Shapiro ほかの
+          <a href="https://doi.org/10.1371/journal.pone.0013296" rel="noopener">カーブボールの錯視</a>（PLoS ONE 5,
+          e13296, 2010）。Matteo Lisi と Patrick Cavanagh の
+          <a href="https://doi.org/10.1016/j.cub.2015.08.021" rel="noopener">動くものの位置の見え方の研究</a>（Current
+          Biology 25, 2535–2540, 2015）。
+        </p>
+        <p>図と動画はこのサイトのために描いたものです。</p>
+      </div>
+      <p>OPTICAL ILLUSION — No.06 <a href="../fonts-license.txt">書体のライセンス</a></p>
+    </footer>
+    <script type="module" src="/src/slanting-ball/main.ts"></script>
+  </body>
+</html>
