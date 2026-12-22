@@ -67,3 +67,25 @@ h1 {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.cards .number:has(.likes) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cards .likes {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cards .likes svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
