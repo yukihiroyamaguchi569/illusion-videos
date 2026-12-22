@@ -1,0 +1,15 @@
+# Counts of likes for each work. Not deployed yet: deploy only after the owner approves the name and the storage.
+name = "illusion-videos-likes"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://yukihiroyamaguchi569.github.io"
+
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "LikeCounter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LikeCounter"]
