@@ -80,7 +80,7 @@ const SERIES = { number: '08', title: 'The Switching Lines' }
 const MESSAGE = '入れかわったのは、見え方だけ。'
 const DURATION = 38
 
-const STAGE: Span = { from: 3.2, to: 34.4, fade: 1.2 }
+export const STAGE: Span = { from: 3.2, to: 34.4, fade: 1.2 }
 const TITLE: Span = { from: -1, to: 3.2, fade: 0.8 }
 // The upper line looks longer until here. Then the two trade places every HOLD + SWITCH seconds.
 const FIRST_SWITCH = 7.4
@@ -89,10 +89,10 @@ const BARE: Span = { from: 13.6, to: 23.4, fade: 1.8 }
 const RULER: Span = { from: 16, to: 21.4, fade: 1.2 }
 // From here, where the fins rest with the upper line looking longer and would start a switch, they swing
 // back and forth without a rest, then settle in the same shape
-const FINALE = 24.2
+export const FINALE = 24.2
 // Seconds for one round trip, upper line longer to lower line longer and back
-const FINALE_PERIOD = 2.8
-const FINALE_ROUNDS = 3
+export const FINALE_PERIOD = 2.8
+export const FINALE_ROUNDS = 3
 const CLOSING: Span = { from: 34.4, to: DURATION + 1, fade: 1 }
 
 const CAPTIONS: Caption[] = [

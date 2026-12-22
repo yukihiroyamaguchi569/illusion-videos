@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { FPS, LAYOUTS, type Orientation } from '../common/theme'
-import { finReach, HOLD, LINE_LENGTH, SWITCH } from './motion'
-import { FIGURES, film, VIEW_HEIGHT } from './scene'
+import { FIN_REACH, finReach, HOLD, LINE_LENGTH, SWITCH } from './motion'
+import { FIGURES, film, FINALE, FINALE_PERIOD, FINALE_ROUNDS, STAGE, VIEW_HEIGHT } from './scene'
 
 type Call = [string, ...number[]]
 
@@ -74,4 +74,46 @@ test('the playback page shows only the part of the figure that has a background'
 
   expect(top).toBeGreaterThanOrEqual(0)
   expect(top + VIEW_HEIGHT).toBeLessThanOrEqual(LAYOUTS.landscape.height)
+})
+
+// How far the drawn fins of the upper line reach outward, read from the tip of its left fin
+const drawnReach = (seconds: number) => {
+  const tip = recordFigure(seconds, 'landscape').find(([name]) => name === 'moveTo')?.[1]
+  if (tip === undefined) throw new Error(`No fins at ${seconds} seconds`)
+  return -LINE_LENGTH / 2 - tip
+}
+
+const finaleEnd = FINALE + FINALE_ROUNDS * FINALE_PERIOD
+const finale = frames.filter((seconds) => seconds >= FINALE && seconds <= finaleEnd).map(drawnReach)
+
+test('in the last scene, the longer looking line switches back and forth three times', () => {
+  const lowerLonger = finale.filter((reach, index) => {
+    const [before, after] = [finale[index - 1], finale[index + 1]]
+    return reach < 0 && before !== undefined && after !== undefined && reach <= before && reach < after
+  })
+  const crossings = finale.slice(1).filter((reach, index) => Math.sign(reach) !== Math.sign(finale[index]))
+
+  expect(FINALE_ROUNDS).toBe(3)
+  expect(lowerLonger).toHaveLength(FINALE_ROUNDS)
+  lowerLonger.forEach((reach) => expect(reach).toBeCloseTo(-FIN_REACH, 0))
+  expect(crossings).toHaveLength(2 * FINALE_ROUNDS)
+})
+
+test('in the last scene, the fins never rest until they settle', () => {
+  const window = Math.round(0.4 * FPS)
+  const moves = finale.slice(window).map((_, index) => {
+    const part = finale.slice(index, index + window + 1)
+    return Math.max(...part) - Math.min(...part)
+  })
+
+  expect(FINALE_PERIOD).toBeGreaterThanOrEqual(2.4)
+  expect(Math.min(...moves)).toBeGreaterThan(10)
+})
+
+test('the fins settle with the upper line looking longer and stay so until the figure is gone', () => {
+  const settled = frames.filter((seconds) => seconds >= finaleEnd && seconds < STAGE.to).map(drawnReach)
+
+  expect(drawnReach(FINALE)).toBeCloseTo(FIN_REACH, 6)
+  expect(settled.length).toBeGreaterThan(FPS)
+  settled.forEach((reach) => expect(reach).toBeCloseTo(FIN_REACH, 6))
 })
