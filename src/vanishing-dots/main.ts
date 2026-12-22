@@ -1,6 +1,7 @@
 import '../common/fonts'
 import '../common/page.css'
 import { findElement, reducedMotion } from '../common/dom'
+import { addShareButton } from '../common/share'
 import { createPlayer } from '../common/player'
 import { LAYOUTS } from '../common/theme'
 import { ease } from '../common/timeline'
@@ -76,3 +77,4 @@ resetButton.addEventListener('click', () => {
   result.textContent = ''
   update()
 })
+addShareButton(findElement('main > video', HTMLVideoElement))
