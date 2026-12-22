@@ -7,21 +7,28 @@ import { CARD, PIECES } from './card'
 const pages = globSync('*/index.html', { exclude: ['dist/**', 'node_modules/**'] }).map((path) => path.split('/')[0])
 const films = import.meta.glob<Film>('../*/scene.ts', { import: 'film' })
 
-// A 2D context that draws nothing, and keeps the baseline of every visible fillText
-function recorder(rows: number[]): CanvasRenderingContext2D {
+type Rows = { top: number; bottom: number }
+
+// A 2D context that draws nothing, and keeps the rows of every visible fillText, from the top of
+// the tallest glyph to the bottom of the lowest descender
+function recorder(rows: Rows[]): CanvasRenderingContext2D {
   const alphas = [1]
+  let size = 0
   const ctx: CanvasRenderingContext2D = new Proxy(Object.create(null), {
     get:
       (_, key) =>
       (...args: number[]) => {
         if (key === 'save') alphas.push(alphas[alphas.length - 1])
         if (key === 'restore') alphas.pop()
-        if (key === 'fillText' && alphas[alphas.length - 1] > 0) rows.push(args[2])
+        if (key === 'fillText' && alphas[alphas.length - 1] > 0)
+          rows.push({ top: args[2] - size, bottom: args[2] + size * 0.3 })
         if (key === 'createImageData') return { data: new Uint8ClampedArray(args[0] * args[1] * 4) }
         return ctx
       },
     set: (_, key, value: unknown) => {
       if (key === 'globalAlpha') alphas[alphas.length - 1] = Number(value)
+      // For example '300 32px "Noto Sans JP"'
+      if (key === 'font') size = Number(String(value).split('px')[0].split(' ').at(-1))
       return true
     },
   })
@@ -32,8 +39,8 @@ function recorder(rows: number[]): CanvasRenderingContext2D {
 vi.stubGlobal('document', { createElement: () => ({ getContext: () => recorder([]) }) })
 
 // Where text is drawn in one frame
-async function textRows(name: string, seconds: number): Promise<number[]> {
-  const rows: number[] = []
+async function textRows(name: string, seconds: number): Promise<Rows[]> {
+  const rows: Rows[] = []
   const film = await films[`../${name}/scene.ts`]()
   film.drawFrame(recorder(rows), seconds, 'landscape')
   return rows
@@ -65,5 +72,5 @@ test.each(Object.keys(PIECES))('no header or caption of %s is cut into its still
   const { seconds, top, height } = PIECES[name]
   const rows = await textRows(name, seconds)
 
-  rows.forEach((row) => expect(row < top || row > top + height).toBe(true))
+  rows.forEach((row) => expect(row.bottom < top || row.top > top + height).toBe(true))
 })

@@ -32,8 +32,8 @@ export const PIECES: Record<string, Piece> = {
   'walking-squares': piece('02', '歩く四角', '2つの四角の足どりを、見比べてください。', { seconds: 5 }),
   'straight-balls': piece('03', 'まっすぐな球', '1つだけ目で追うと、どうでしょう。', {
     seconds: 8,
-    top: 170,
-    height: 520,
+    top: 176,
+    height: 512,
   }),
   'vanishing-dots': piece('04', '消える点', 'まわりの点は、どう見えてくるでしょう。', {
     seconds: 11,
