@@ -45,6 +45,7 @@ test('every drawn mark keeps its height and moves sideways with the stripes', ()
   expect(new Set(first.marks.map(({ y }) => y))).toEqual(new Set([-132, 0, 132]))
   for (const seconds of cycle) {
     const { marks } = record(seconds, tall)
+    expect(marks).toHaveLength(first.marks.length)
     marks.forEach(({ x, y }, index) => {
       expect(y).toBe(first.marks[index].y)
       expect(x - first.marks[index].x).toBeCloseTo(SPEED * seconds, 9)
