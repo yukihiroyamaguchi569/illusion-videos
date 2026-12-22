@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>止まる色 — optical illusion No.05</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>止まる色</h1>
+        <p class="english">The Frozen Colors — optical illusion No.05</p>
+      </header>
+      <video src="/videos/frozen-colors.mp4" width="1280" height="720" controls playsinline preload="metadata"></video>
+
+      <section>
+        <h2>自分の目で確かめる</h2>
+        <p class="note">
+          再生したら、真ん中の点を見つめたまま、輪を回したり止めたりしてください。見え方には個人差があります。
+        </p>
+        <div class="try">
+          <canvas id="figure" role="img" aria-label="中央の小さな点を、色の変わる100個の点が輪になって囲む図"></canvas>
+          <div class="controls">
+            <button id="play" type="button">再生</button>
+            <button id="spin" type="button">輪を回す</button>
+            <button id="reset" type="button">最初に戻す</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>なぜ止まって見えるのか</h2>
+        <ul class="reasons">
+          <li>
+            <h3>色は、同じ速さで変わる</h3>
+            <p>どの点も、4秒で色をひとめぐりします。輪が回っていても止まっていても、この速さは変わりません。</p>
+          </li>
+          <li>
+            <h3>動きが、変化を隠す</h3>
+            <p>輪が速く回るほど、色の変化に気づきにくくなります。くわしいしくみには、いくつかの説があります。</p>
+          </li>
+          <li>
+            <h3>目で追うと、見えてくる</h3>
+            <p>
+              回っている点を1つ選び、目で追ってみてください。目の中で点の像があまり動かなくなり、色の変化が見えやすくなります。
+            </p>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <div class="credits">
+        <p>
+          参考: Jordan W. Suchow, George A. Alvarez (2011)
+          <a href="https://doi.org/10.1016/j.cub.2010.12.019" rel="noopener"
+            >Motion Silences Awareness of Visual Change</a
+          >, Current Biology 21, 140–143
+        </p>
+        <p>
+          J. Suchow, G. Alvarez (2011)
+          <a href="https://doi.org/10.1167/11.11.734" rel="noopener"
+            >Which kinds of motion silence awareness of visual change?</a
+          >, Journal of Vision 11, 734
+        </p>
+        <p>図と動画はこのサイトのために描いたものです。</p>
+      </div>
+      <p>OPTICAL ILLUSION — No.05 <a href="../fonts-license.txt">書体のライセンス</a></p>
+    </footer>
+    <script type="module" src="/src/frozen-colors/main.ts"></script>
+  </body>
+</html>
