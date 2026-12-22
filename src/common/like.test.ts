@@ -1,5 +1,5 @@
 import { expect, test, vi } from 'vitest'
-import { fetchCounts, LIKES_API_URL, parseCount, parseCounts, readMark, requestJson, writeMark } from './like'
+import { fetchCounts, parseCount, parseCounts, readMark, requestJson, writeMark } from './like'
 
 const answer =
   (body: unknown, status = 200): typeof fetch =>
@@ -77,8 +77,7 @@ test('the counts are read from the deployed counter', async () => {
   const fake = vi.fn<typeof fetch>(answer({ counts: { a: 1 } }))
 
   expect(await fetchCounts(fake)).toEqual({ a: 1 })
-  expect(fake.mock.calls[0]?.[0]).toBe(`${LIKES_API_URL}/likes`)
-  expect(new URL(LIKES_API_URL).protocol).toBe('https:')
+  expect(fake.mock.calls[0]?.[0]).toBe('https://illusion-videos-likes.yukihiroyamaguchi.workers.dev/likes')
 })
 
 test('when the counter cannot be reached, no counts are shown', async () => {
