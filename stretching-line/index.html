@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>入れかわる線 — optical illusion No.08</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>入れかわる線</h1>
+        <p class="english">The Switching Lines — optical illusion No.08</p>
+      </header>
+      <video
+        src="/videos/stretching-line.mp4"
+        width="1280"
+        height="720"
+        controls
+        playsinline
+        preload="metadata"
+      ></video>
+
+      <section>
+        <h2>自分の目で確かめる</h2>
+        <p class="note">どちらが長く見えるかを確かめてから、矢羽根を消したり、ものさしを当てたりしてください。</p>
+        <div class="try">
+          <canvas
+            id="figure"
+            role="img"
+            aria-label="同じ長さの横線が上下に2本並び、両端の矢羽根が交互に向きを変える図"
+          ></canvas>
+          <div class="controls">
+            <button id="play" type="button">再生</button>
+            <button id="fins" type="button">矢羽根を消す</button>
+            <button id="ruler" type="button">ものさしを当てる</button>
+            <button id="reset" type="button">最初に戻す</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>なぜ違って見えるのか</h2>
+        <ul class="reasons">
+          <li>
+            <h3>矢羽根の向きで変わる</h3>
+            <p>矢羽根が外へ開いた線は長く、内へ閉じた線は短く見えます。100年以上前から知られている錯視です。</p>
+          </li>
+          <li>
+            <h3>2本を、逆向きにしている</h3>
+            <p>片方が開くと、もう片方は閉じます。そのため、長く見えるほうが上と下で入れかわります。</p>
+          </li>
+          <li>
+            <h3>矢羽根が消えると、そろう</h3>
+            <p>残った2本は、端の位置までそろっています。見え方の強さには個人差があります。</p>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <div class="credits">
+        <p>
+          参考: Ross H. Day, Hannelore Knuth (1981)
+          <a href="https://doi.org/10.1068/p100126" rel="noopener">The Contributions of F C Müller-Lyer</a>, Perception
+          10, 126–146
+        </p>
+        <p>図と動画はこのサイトのために描いたものです。</p>
+      </div>
+      <p>OPTICAL ILLUSION — No.08 <a href="../fonts-license.txt">書体のライセンス</a></p>
+    </footer>
+    <script type="module" src="/src/stretching-line/main.ts"></script>
+  </body>
+</html>
