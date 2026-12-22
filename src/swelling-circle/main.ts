@@ -1,6 +1,7 @@
 import '../common/fonts'
 import '../common/page.css'
 import { findElement, reducedMotion } from '../common/dom'
+import { addLikeButton } from '../common/like'
 import { addShareButton } from '../common/share'
 import { createPlayer } from '../common/player'
 import { ease } from '../common/timeline'
@@ -59,3 +60,4 @@ resetButton.addEventListener('click', () => {
 reducedMotion.addEventListener('change', applyMotionPreference)
 applyMotionPreference()
 addShareButton(findElement('main > video', HTMLVideoElement))
+void addLikeButton('swelling-circle')

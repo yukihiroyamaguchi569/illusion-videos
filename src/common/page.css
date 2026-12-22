@@ -108,7 +108,8 @@ button,
   transition: border-color 0.2s;
 }
 
-button[data-on='true'] {
+button[data-on='true'],
+.like[aria-pressed='true'] {
   border-color: var(--accent);
 }
 
@@ -156,6 +157,24 @@ button:focus-visible,
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.like[aria-pressed='true'] .heart {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.like .count {
+  min-width: 2.5em;
+  color: var(--subtext);
+  font:
+    400 14px/1 'Inter',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.like[hidden] {
+  display: none;
 }
 
 .reasons {
