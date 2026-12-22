@@ -30,7 +30,7 @@ test.each([
   { name: 'frozen-colors', stereo: render(frozenColors), film: { duration: 32 } },
   { name: 'slanting-ball', stereo: render(slantingBall), film: { duration: 32 } },
   { name: 'swelling-circle', stereo: render(swellingCircle), film: { duration: 30 } },
-  { name: 'stretching-line', stereo: render(stretchingLine), film: { duration: 32 } },
+  { name: 'stretching-line', stereo: render(stretchingLine), film: { duration: 38 } },
   { name: 'climbing-stripes', stereo: render(climbingStripes), film: { duration: 32 } },
 ])('$name: the music is as long as the film, does not clip, and starts and ends in silence', ({ stereo, film }) => {
   // As loud as the finished videos: an average of -20 dB
