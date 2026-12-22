@@ -13,6 +13,8 @@ export const FIGURES: Record<Orientation, { x: number; y: number; scale: number 
   landscape: { x: 640, y: 440, scale: 1 },
   vertical: { x: 505, y: 960, scale: 0.82 },
 }
+// Height of the part of the landscape figure shown on the page, centered on the figure
+export const VIEW_HEIGHT = 560
 
 const LINE_WIDTH = 8
 const LINE_GAP = 256

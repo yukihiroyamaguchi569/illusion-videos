@@ -5,13 +5,11 @@ import { createPlayer } from '../common/player'
 import { LAYOUTS } from '../common/theme'
 import { ease } from '../common/timeline'
 import { HOLD } from './motion'
-import { draw, FIGURES } from './scene'
+import { draw, FIGURES, VIEW_HEIGHT } from './scene'
 
 const FADE_SECONDS = 1.2
 // Just before the first switch, so that something moves soon after the play button is pressed
 const START = HOLD - 0.4
-// Height of the part of the landscape figure shown on the page
-const VIEW_HEIGHT = 580
 // Backing pixels per drawing unit, for sharp edges on high density screens
 const SCALE = 2
 
