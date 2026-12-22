@@ -16,6 +16,8 @@ export function addLikeCounts(counts: Record<string, number>): void {
     likes.className = 'likes'
     likes.innerHTML = HEART
     likes.append(String(counts[work]))
+    // A named image, so that screen readers read "いいね 12" as part of the card link
+    likes.setAttribute('role', 'img')
     likes.setAttribute('aria-label', `いいね ${counts[work]}`)
     number.append(likes)
   })
