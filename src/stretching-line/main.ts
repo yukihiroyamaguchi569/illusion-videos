@@ -1,6 +1,8 @@
 import '../common/fonts'
 import '../common/page.css'
 import { findElement, reducedMotion } from '../common/dom'
+import { setupLike } from '../common/like'
+import { setupShare } from '../common/share'
 import { createPlayer } from '../common/player'
 import { LAYOUTS } from '../common/theme'
 import { ease } from '../common/timeline'
@@ -68,3 +70,6 @@ resetButton.addEventListener('click', () => {
 reducedMotion.addEventListener('change', applyMotionPreference)
 applyMotionPreference()
 change(INITIAL)
+// Placeholder count for the draft, until the counting server exists
+setupLike(128)
+setupShare()
