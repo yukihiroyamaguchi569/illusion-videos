@@ -1,5 +1,5 @@
 import { expect, test, vi } from 'vitest'
-import { fetchCounts, LIKES_API_URL, parseCount, parseCounts, readMark, requestJson, writeMark } from './like'
+import { fetchCounts, parseCount, parseCounts, readMark, requestJson, writeMark } from './like'
 
 const answer =
   (body: unknown, status = 200): typeof fetch =>
@@ -73,12 +73,15 @@ test('requestJson clears its timer once the answer has come', async () => {
   vi.useRealTimers()
 })
 
-test('while the counter has no address, no request is made and no counts are shown', async () => {
-  const fake = vi.fn(answer({ counts: { a: 1 } }))
+test('the counts are read from the deployed counter', async () => {
+  const fake = vi.fn<typeof fetch>(answer({ counts: { a: 1 } }))
 
-  expect(LIKES_API_URL).toBe('')
-  expect(await fetchCounts(fake)).toBeUndefined()
-  expect(fake).not.toHaveBeenCalled()
+  expect(await fetchCounts(fake)).toEqual({ a: 1 })
+  expect(fake.mock.calls[0]?.[0]).toBe('https://illusion-videos-likes.yukihiroyamaguchi.workers.dev/likes')
+})
+
+test('when the counter cannot be reached, no counts are shown', async () => {
+  expect(await fetchCounts(() => Promise.reject(new Error('down')))).toBeUndefined()
 })
 
 test('the mark is kept per work, and is taken back on the second press', () => {

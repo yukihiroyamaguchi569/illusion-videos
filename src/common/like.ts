@@ -1,5 +1,5 @@
-// Address of the like counter (worker/). Empty until the worker is deployed: then no like button and no counts appear.
-export const LIKES_API_URL = ''
+// Address of the like counter (worker/)
+export const LIKES_API_URL = 'https://illusion-videos-likes.yukihiroyamaguchi.workers.dev'
 
 const TIMEOUT_MS = 5000
 
@@ -39,9 +39,8 @@ export async function requestJson(
   }
 }
 
-// Counts of every work, or undefined when the counter is not set up or cannot be reached
+// Counts of every work, or undefined when the counter cannot be reached
 export async function fetchCounts(fetchJson: typeof fetch = fetch): Promise<Record<string, number> | undefined> {
-  if (LIKES_API_URL === '') return undefined
   try {
     return parseCounts(await requestJson(`${LIKES_API_URL}/likes`, {}, fetchJson))
   } catch {
