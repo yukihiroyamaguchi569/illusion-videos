@@ -68,8 +68,8 @@ const MESSAGE = 'ふくらんだのは、まわりだけ。'
 const DURATION = 30
 
 const TITLE: Span = { from: -1, to: 3.2, fade: 0.8 }
-const STAGE: Span = { from: 3.2, to: 26.8, fade: 1.2 }
-const RAILS: Span = { from: 13.8, to: 23, fade: 1.4 }
+export const STAGE: Span = { from: 3.2, to: 26.8, fade: 1.2 }
+export const RAILS: Span = { from: 13.8, to: 23, fade: 1.4 }
 const CLOSING: Span = { from: 26.8, to: DURATION + 1, fade: 1 }
 // The surrounding circles leave, and return while the rails are still there
 const LEAVE = { from: 12, fade: 2 }

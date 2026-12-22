@@ -8,7 +8,7 @@ export const TARGET_RADIUS = 42
 // this is close to the stimulus of Mruczek et al. (2015), where the far end is about 10% farther and larger.
 const NEAR = { distance: 64, radius: 15 }
 const FAR = { distance: 190, radius: 80 }
-const SURROUND_COUNT = 6
+export const SURROUND_COUNT = 6
 
 // Seconds for one cycle. The study used 1.4. This is slower, to keep the large circles calm.
 export const PERIOD = 2
