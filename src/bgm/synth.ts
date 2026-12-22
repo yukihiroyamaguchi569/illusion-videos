@@ -57,6 +57,40 @@ const INSTRUMENTS = {
     release: 0.8,
     detune: 1.5,
   },
+  // Kalimba relatives for the other films. A clear tine that rings longer,
+  tine: {
+    partials: [
+      [1, 1, 1.6],
+      [2.01, 0.08, 0.5],
+      [5.9, 0.05, 0.07],
+    ],
+    attack: 0.006,
+    release: 0.8,
+    detune: 1.2,
+  },
+  // one with a faint buzz from two close overtones,
+  mbira: {
+    partials: [
+      [1, 1, 0.7],
+      [2, 0.25, 0.4],
+      [3.98, 0.08, 0.2],
+      [4.1, 0.08, 0.2],
+    ],
+    attack: 0.005,
+    release: 0.5,
+    detune: 4,
+  },
+  // and a low, woody one plucked a little more softly
+  thumb: {
+    partials: [
+      [1, 1, 0.55],
+      [2, 0.4, 0.3],
+      [3, 0.12, 0.15],
+    ],
+    attack: 0.012,
+    release: 0.5,
+    detune: 3,
+  },
   // No detuning: two strands would beat, and this sound has to stay level
   pad: {
     partials: [1, 2, 3, 4, 5].map((ratio): Partial => [ratio, 0.5 / ratio ** 1.7, Infinity]),
