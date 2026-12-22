@@ -15,6 +15,7 @@
     "verify": "npm run format:check && npm run lint && npm run typecheck && npm test",
     "setup:browser": "PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium-headless-shell",
     "render": "PLAYWRIGHT_BROWSERS_PATH=0 node scripts/render.ts",
+    "ogp": "PLAYWRIGHT_BROWSERS_PATH=0 node scripts/ogp.ts",
     "bgm": "node scripts/bgm.ts"
   },
   "devDependencies": {

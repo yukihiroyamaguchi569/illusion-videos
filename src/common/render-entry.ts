@@ -1,3 +1,4 @@
+import { CARD, drawSiteCard } from '../ogp/card'
 import type { Film } from './film'
 import { loadFonts } from './fonts'
 import { FPS, LAYOUTS, type Orientation } from './theme'
@@ -8,6 +9,8 @@ declare global {
     prepareFilm: (name: string, orientation: Orientation) => Promise<number>
     // Returns the frame as a PNG data URL
     renderFrame: (index: number) => string
+    // Returns the link preview of the site as a PNG data URL
+    renderCard: () => Promise<string>
   }
 }
 
@@ -28,4 +31,14 @@ window.prepareFilm = async (name, orientation) => {
     return canvas.toDataURL('image/png')
   }
   return Math.round(film.duration * FPS)
+}
+
+window.renderCard = async () => {
+  canvas.width = CARD.width
+  canvas.height = CARD.height
+  const ctx = canvas.getContext('2d')
+  if (!ctx) throw new Error('Canvas 2D is not available')
+  await loadFonts()
+  drawSiteCard(ctx)
+  return canvas.toDataURL('image/png')
 }
