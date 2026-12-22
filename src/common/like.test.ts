@@ -89,11 +89,11 @@ test('the mark is kept per work, and is taken back on the second press', () => {
     removeItem: (key: string) => void data.delete(key),
   }
 
-  writeMark(storage, 'a', true)
-  expect(readMark(storage, 'a')).toBe(true)
-  expect(readMark(storage, 'b')).toBe(false)
-  writeMark(storage, 'a', false)
-  expect(readMark(storage, 'a')).toBe(false)
+  writeMark(() => storage, 'a', true)
+  expect(readMark(() => storage, 'a')).toBe(true)
+  expect(readMark(() => storage, 'b')).toBe(false)
+  writeMark(() => storage, 'a', false)
+  expect(readMark(() => storage, 'a')).toBe(false)
   expect(data.size).toBe(0)
 })
 
@@ -110,6 +110,16 @@ test('without usable storage, the mark is simply not kept and nothing throws', (
     },
   }
 
-  expect(() => writeMark(blocked, 'a', true)).not.toThrow()
-  expect(readMark(blocked, 'a')).toBe(false)
+  expect(() => writeMark(() => blocked, 'a', true)).not.toThrow()
+  expect(readMark(() => blocked, 'a')).toBe(false)
+})
+
+test('when even reaching the storage throws, the mark is simply not kept and nothing throws', () => {
+  const unreachable = () => {
+    throw new DOMException('blocked', 'SecurityError')
+  }
+
+  expect(() => writeMark(unreachable, 'a', true)).not.toThrow()
+  expect(() => writeMark(unreachable, 'a', false)).not.toThrow()
+  expect(readMark(unreachable, 'a')).toBe(false)
 })

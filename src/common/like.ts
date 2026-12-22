@@ -52,18 +52,19 @@ export async function fetchCounts(fetchJson: typeof fetch = fetch): Promise<Reco
 // The mark this device leaves after a like. It only keeps one device from counting twice by accident.
 const markKey = (work: string) => `liked:${work}`
 
-export function readMark(storage: Pick<Storage, 'getItem'>, work: string): boolean {
+// The storage is reached inside try: even reading `localStorage` throws where site data is blocked
+export function readMark(storage: () => Pick<Storage, 'getItem'>, work: string): boolean {
   try {
-    return storage.getItem(markKey(work)) === '1'
+    return storage().getItem(markKey(work)) === '1'
   } catch {
     return false
   }
 }
 
-export function writeMark(storage: Pick<Storage, 'setItem' | 'removeItem'>, work: string, liked: boolean): void {
+export function writeMark(storage: () => Pick<Storage, 'setItem' | 'removeItem'>, work: string, liked: boolean): void {
   try {
-    if (liked) storage.setItem(markKey(work), '1')
-    else storage.removeItem(markKey(work))
+    if (liked) storage().setItem(markKey(work), '1')
+    else storage().removeItem(markKey(work))
   } catch {
     // Without storage the mark is simply not kept
   }
@@ -86,7 +87,7 @@ export async function addLikeButton(work: string): Promise<void> {
   const label = document.createElement('span')
   label.className = 'count'
   button.append(label)
-  let liked = readMark(localStorage, work)
+  let liked = readMark(() => localStorage, work)
   const render = (value: number) => {
     button.setAttribute('aria-pressed', String(liked))
     label.textContent = String(value)
@@ -99,7 +100,7 @@ export async function addLikeButton(work: string): Promise<void> {
       const next = parseCount(body, work)
       if (next === undefined) throw new Error('Unexpected answer')
       liked = !liked
-      writeMark(localStorage, work, liked)
+      writeMark(() => localStorage, work, liked)
       render(next)
       button.disabled = false
     } catch {
