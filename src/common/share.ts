@@ -4,6 +4,12 @@ export function xPostUrl({ title, url }: ShareTarget): string {
   return `https://x.com/intent/tweet?${new URLSearchParams({ text: title, url })}`
 }
 
+// What the share button does next. An open panel always closes first, so that it can never get stuck open.
+export function shareStep(panelOpen: boolean, canShare: boolean): 'close' | 'open' | 'share' {
+  if (panelOpen) return 'close'
+  return canShare ? 'share' : 'open'
+}
+
 // Closing the share sheet is the viewer's choice, not a failure
 export function isCancel(error: unknown): boolean {
   return error instanceof DOMException && error.name === 'AbortError'
@@ -48,8 +54,9 @@ export function addShareButton(after: Element): void {
   }
 
   button.addEventListener('click', async () => {
-    if (!navigator.share) {
-      setOpen(button.getAttribute('aria-expanded') !== 'true')
+    const step = shareStep(button.getAttribute('aria-expanded') === 'true', Boolean(navigator.share))
+    if (step !== 'share') {
+      setOpen(step === 'open')
       return
     }
     try {
