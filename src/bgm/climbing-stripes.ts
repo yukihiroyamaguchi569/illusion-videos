@@ -14,7 +14,7 @@ const climb = (from: number, to: number, gain: number): Played[] =>
     return [LADDER[place], from + step * STEP, gain * Math.sin((Math.PI * (place + 0.5)) / LADDER.length) ** 2]
   })
 
-// In the wide window the stripes seem to flow sideways: the notes stay at one height
+// In the wide window the stripes seem to flow sideways: the same two notes, without climbing
 const sideways = (from: number, to: number, gain: number) =>
   Array.from({ length: Math.round((to - from) / STRIPE_SECONDS) }, (_, index) =>
     playLine('C5 . Eb5 .', (step) => ({ time: from + index * STRIPE_SECONDS + step * STEP, gain })),

@@ -3,10 +3,12 @@ import { type Piece, playLine, withSound } from './score.ts'
 // The ball falls for 377 / 130 = 2.9 s, rests 0.5 s and falls again, the first time at 4.6 s
 const CYCLE = 377 / 130 + 0.5
 const FIRST_FALL = 4.6
+// Falls are counted from 0, as in the film
 const fallTime = (index: number) => FIRST_FALL + index * CYCLE
 
 // Eight notes to a fall. The ball seems to slide sideways as it falls, and so does the sound:
-// from the right toward the middle. In fall 4 the stripes rest and it falls straight, at one place.
+// from the right toward the middle. In fall 4 (18.2 s) the stripes rest
+// and it falls straight, at one place.
 const fall = (index: number, gain: number, line: string) =>
   withSound(
     { instrument: 'mbira', length: 3, pan: (time) => (index === 4 ? 0.3 : 0.5 - 0.15 * (time - fallTime(index))) },
