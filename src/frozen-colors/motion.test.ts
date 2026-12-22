@@ -1,10 +1,13 @@
 import { expect, test } from 'vitest'
 import { FPS } from '../common/theme'
-import { DOTS, HUE_SPEED, hueAt, SPIN_SPEED, spinAngle } from './motion'
-import { film } from './scene'
+import { DOTS, hueAt, SPIN_SPEED, spinAngle } from './motion'
+import { draw, film } from './scene'
 
-// The hues of the dots and the turn of the ring, as one frame of the video draws them
-function drawn(seconds: number): { hues: number[]; turn: number } {
+// Degrees of hue per second, as the illusion is designed: one turn of the color wheel in 4 seconds
+const DESIGNED_HUE_SPEED = 90
+
+// The hues of the dots and the turn of the ring, as one drawing gives them to the canvas
+function drawn(paint: (ctx: CanvasRenderingContext2D) => void): { hues: number[]; turn: number } {
   const hues: number[] = []
   let turn = 0
   const recorder: CanvasRenderingContext2D = new Proxy(Object.create(null), {
@@ -20,7 +23,7 @@ function drawn(seconds: number): { hues: number[]; turn: number } {
       return true
     },
   })
-  film.drawFrame(recorder, seconds, 'landscape')
+  paint(recorder)
   return { hues, turn }
 }
 
@@ -28,17 +31,36 @@ function drawn(seconds: number): { hues: number[]; turn: number } {
 const turnBetween = (from: number, to: number) => ((to - from + 540) % 360) - 180
 
 test('in every frame of the video, every color changes at the same speed, whether the ring turns or not', () => {
-  const frames = Array.from({ length: film.duration * FPS }, (_, frame) => drawn(frame / FPS))
+  const frames = Array.from({ length: film.duration * FPS }, (_, frame) =>
+    drawn((ctx) => film.drawFrame(ctx, frame / FPS, 'landscape')),
+  )
   const spinning = frames.slice(1).filter((frame, index) => frame.turn !== frames[index].turn)
 
   frames.slice(1).forEach((frame, index) => {
     expect(frame.hues).toHaveLength(DOTS.length)
-    frame.hues.forEach((hue, dot) => expect(turnBetween(frames[index].hues[dot], hue)).toBeCloseTo(HUE_SPEED / FPS, 9))
+    frame.hues.forEach((hue, dot) =>
+      expect(turnBetween(frames[index].hues[dot], hue)).toBeCloseTo(DESIGNED_HUE_SPEED / FPS, 9),
+    )
   })
   // The ring does turn for a good part of the video, and also stands still
   expect(spinning.length / FPS).toBeGreaterThan(10)
   expect(frames.length - 1 - spinning.length).toBeGreaterThan(5 * FPS)
 })
+
+test.each([0, 7.5, 12.25])(
+  'on the page, the colors at %s seconds are the same however far the ring has turned',
+  (seconds) => {
+    const [still, ...turned] = [0, 1, 90, 359, 4000].map((angle) =>
+      drawn((ctx) => draw(ctx, seconds, { angle, opacity: 1 })),
+    )
+
+    expect(still.hues).toHaveLength(DOTS.length)
+    turned.forEach(({ hues, turn }) => {
+      expect(turn).not.toBe(still.turn)
+      expect(hues).toEqual(still.hues)
+    })
+  },
+)
 
 test('the ring speeds up and slows down softly, and never turns faster than its full speed', () => {
   const span = { from: 2, to: 10, fade: 1.4 }
@@ -62,7 +84,7 @@ test.each([0, 0.5, 13.25, 31.9])(
       const hue = hueAt(dot, seconds)
       expect(hue).toBeGreaterThanOrEqual(0)
       expect(hue).toBeLessThan(360)
-      expect(turnBetween(hue, hueAt(dot, seconds + 360 / HUE_SPEED))).toBeCloseTo(0, 9)
+      expect(turnBetween(hue, hueAt(dot, seconds + 360 / DESIGNED_HUE_SPEED))).toBeCloseTo(0, 9)
     }
   },
 )
