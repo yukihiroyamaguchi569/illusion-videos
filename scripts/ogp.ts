@@ -1,10 +1,9 @@
 // Usage: npm run ogp
-// Draws the link preview of the whole site (src/ogp/card.ts) and writes public/ogp/site.png
+// Draws the link previews of the site and of each piece, and the tab icon (src/ogp/card.ts), into public/ogp/
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 
-const output = 'public/ogp/site.png'
 mkdirSync('public/ogp', { recursive: true })
 
 const server = await createServer({
@@ -18,10 +17,13 @@ try {
   if (!origin) throw new Error('The dev server did not start')
   const page = await browser.newPage()
   await page.goto(`${origin}render.html`)
-  await page.waitForFunction(() => 'renderCard' in window)
-  const dataUrl = await page.evaluate(() => window.renderCard())
-  writeFileSync(output, Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64'))
-  console.log(output)
+  await page.waitForFunction(() => 'renderCards' in window)
+  const images = await page.evaluate(() => window.renderCards())
+  for (const [name, dataUrl] of Object.entries(images)) {
+    const output = `public/ogp/${name}.png`
+    writeFileSync(output, Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64'))
+    console.log(output)
+  }
 } finally {
   await browser.close()
   await server.close()
