@@ -4,7 +4,7 @@ import { findElement, reducedMotion } from '../common/dom'
 import { createPlayer } from '../common/player'
 import { LAYOUTS } from '../common/theme'
 import { ease } from '../common/timeline'
-import { HOLD } from './motion'
+import { finReach, HOLD } from './motion'
 import { draw, FIGURES, VIEW_HEIGHT } from './scene'
 
 const FADE_SECONDS = 1.2
@@ -38,7 +38,7 @@ const player = createPlayer({
   onFrame: (seconds, elapsed) => {
     fins = approach(fins, !switches.bare, elapsed)
     ruler = approach(ruler, switches.measured, elapsed)
-    draw(ctx, START + seconds, { lines: 1, fins: ease(fins), ruler: ease(ruler) })
+    draw(ctx, finReach(START + seconds), { lines: 1, fins: ease(fins), ruler: ease(ruler) })
   },
   onPlayingChange: (playing) => {
     playButton.textContent = playing ? '止める' : '再生'

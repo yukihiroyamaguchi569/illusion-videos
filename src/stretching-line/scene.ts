@@ -23,12 +23,11 @@ const RIGHT = LINE_LENGTH / 2
 
 export function draw(
   ctx: CanvasRenderingContext2D,
-  seconds: number,
+  reach: number,
   { lines, fins, ruler }: Settings,
   orientation: Orientation = 'landscape',
 ): void {
   const { x, y, scale } = FIGURES[orientation]
-  const reach = finReach(seconds)
   drawBackground(ctx, LAYOUTS[orientation])
   ctx.save()
   ctx.translate(x, y)
@@ -79,22 +78,28 @@ function drawRuler(ctx: CanvasRenderingContext2D, strength: number): void {
 
 const SERIES = { number: '08', title: 'The Switching Lines' }
 const MESSAGE = '入れかわったのは、見え方だけ。'
-const DURATION = 32
+const DURATION = 37
 
-const STAGE: Span = { from: 3.2, to: 28.4, fade: 1.2 }
+const STAGE: Span = { from: 3.2, to: 33.4, fade: 1.2 }
 const TITLE: Span = { from: -1, to: 3.2, fade: 0.8 }
 // The upper line looks longer until here. Then the two trade places every HOLD + SWITCH seconds.
 const FIRST_SWITCH = 7.4
 // Starts and ends while the fins rest with the upper line looking longer
 const BARE: Span = { from: 13.6, to: 23.4, fade: 1.8 }
 const RULER: Span = { from: 16, to: 21.4, fade: 1.2 }
-const CLOSING: Span = { from: 28.4, to: DURATION + 1, fade: 1 }
+// From here, while the fins rest with the upper line looking longer, they switch several times in a row,
+// with shorter rests, then stay still
+const FINALE = 23.4
+const FINALE_HOLD = 0.8
+const FINALE_SWITCH = 1.2
+const FINALE_SWITCHES = 4
+const CLOSING: Span = { from: 33.4, to: DURATION + 1, fade: 1 }
 
 const CAPTIONS: Caption[] = [
   { from: 4.2, to: 7.6, fade: 0.6, main: 'どちらが長く見えますか？', sub: '上の線と、下の線。' },
   { from: 8.6, to: 11.9, fade: 0.5, main: '今度は、下が長く見えます。', sub: '上と下が、入れかわりました。' },
   { from: 14.8, to: 21.4, fade: 0.7, main: '2本は、ずっと同じ長さです。', sub: '端の位置も、変わっていません。' },
-  { from: 22.4, to: 28.2, fade: 0.7, main: 'また、違う長さに見えます。', sub: '動いているのは、矢羽根だけです。' },
+  { from: 22.4, to: 33.2, fade: 0.7, main: 'また、違う長さに見えます。', sub: '動いているのは、矢羽根だけです。' },
 ]
 
 export const film: Film = {
@@ -104,10 +109,16 @@ export const film: Film = {
     const stage = visibility(seconds, STAGE)
     const fins = stage * (1 - visibility(seconds, BARE))
     const ruler = visibility(seconds, RULER)
-    draw(ctx, seconds - FIRST_SWITCH + HOLD, { lines: stage, fins, ruler }, orientation)
+    draw(ctx, finReachAt(seconds), { lines: stage, fins, ruler }, orientation)
     drawHeader(ctx, layout, SERIES, stage)
     CAPTIONS.forEach((caption) => drawCaption(ctx, layout, caption, seconds))
     drawTitleCard(ctx, layout, SERIES, visibility(seconds, TITLE))
     drawClosing(ctx, layout, { series: SERIES, message: MESSAGE, alpha: visibility(seconds, CLOSING) })
   },
+}
+
+function finReachAt(seconds: number): number {
+  if (seconds < FINALE) return finReach(seconds - FIRST_SWITCH + HOLD)
+  const finale = Math.min(seconds - FINALE, FINALE_SWITCHES * (FINALE_HOLD + FINALE_SWITCH))
+  return finReach(finale, FINALE_HOLD, FINALE_SWITCH)
 }
