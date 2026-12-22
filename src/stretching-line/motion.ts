@@ -20,7 +20,9 @@ export const SWITCH = 1.5
 export function finReach(seconds: number): number {
   const step = HOLD + SWITCH
   const time = Math.max(0, seconds)
-  const turn = ease((time % step) / SWITCH - HOLD / SWITCH)
-  const side = Math.floor(time / step) % 2 === 0 ? 1 : -1
+  // Phase and side from the same cycle, so that rounding at a cycle boundary cannot flip the fins for a frame
+  const cycle = Math.floor(time / step)
+  const turn = ease((time - cycle * step - HOLD) / SWITCH)
+  const side = cycle % 2 === 0 ? 1 : -1
   return FIN_REACH * side * (1 - 2 * turn)
 }
